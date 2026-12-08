@@ -52,7 +52,7 @@ spec:
       rules:
         - alert: RHACSScannerScrapeFailed
           expr: |
-            avg_over_time(up{pod=~"scanner-.*"}[10m]) < 0.5 and on (pod) kube_pod_container_status_ready{pod=~"scanner.*", container=~"scanner|db|matcher|indexer"} == 1
+            avg_over_time(up{pod=~"scanner.*"}[10m]) < 0.5 and on (pod) kube_pod_container_status_ready{pod=~"scanner.*", container=~"db|matcher|indexer"} == 1
           for: 20m
           labels:
             severity: critical
@@ -62,7 +62,7 @@ spec:
             sop_url: "https://gitlab.cee.redhat.com/stackrox/acs-managed-service-runbooks/blob/master/sops/dp-003-rhacs-instance-unavailable.md"
         - alert: RHACSScannerContainerDown
           expr: |
-            avg_over_time(kube_pod_container_status_ready{pod=~"scanner.*", container=~"scanner|db|matcher|indexer"}[10m]) < 0.5
+            avg_over_time(kube_pod_container_status_ready{pod=~"scanner.*", container=~"db|matcher|indexer"}[10m]) < 0.5
           for: 30m
           labels:
             severity: critical
@@ -72,7 +72,7 @@ spec:
             sop_url: "https://gitlab.cee.redhat.com/stackrox/acs-managed-service-runbooks/blob/master/sops/dp-003-rhacs-instance-unavailable.md"
         - alert: RHACSScannerContainerFrequentlyRestarting
           expr: |
-            changes(kube_pod_container_status_restarts_total{pod=~"scanner.*", container=~"scanner|db|matcher|indexer"}[30m]) > 4
+            changes(kube_pod_container_status_restarts_total{pod=~"scanner.*", container=~"db|matcher|indexer"}[30m]) > 4
           labels:
             severity: warning
           annotations:
