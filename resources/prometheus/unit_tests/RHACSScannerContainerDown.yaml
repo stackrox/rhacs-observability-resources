@@ -6,7 +6,7 @@ evaluation_interval: 1m
 tests:
   - interval: 1m
     input_series:
-      - series: kube_pod_container_status_ready{namespace="rhacs-1234", pod="scanner-1234", container="scanner"}
+      - series: kube_pod_container_status_ready{namespace="rhacs-1234", pod="scanner-v4-matcher-1234", container="matcher"}
         values: "1+0x10 0+0x50"
     alert_rule_test:
       - eval_time: 15m
@@ -17,11 +17,11 @@ tests:
         exp_alerts:
           - exp_labels:
               alertname: RHACSScannerContainerDown
-              pod: scanner-1234
-              container: scanner
+              pod: scanner-v4-matcher-1234
+              container: matcher
               namespace: rhacs-1234
               severity: critical
             exp_annotations:
-              summary: "Scanner container `scanner-1234/scanner` in namespace `rhacs-1234` is down or in a CrashLoopBackOff status."
-              description: "Scanner container `scanner-1234/scanner` in namespace `rhacs-1234` has been down or in a CrashLoopBackOff status for at least 10 minutes."
+              summary: "Scanner container `scanner-v4-matcher-1234/matcher` in namespace `rhacs-1234` is down or in a CrashLoopBackOff status."
+              description: "Scanner container `scanner-v4-matcher-1234/matcher` in namespace `rhacs-1234` has been down or in a CrashLoopBackOff status for at least 10 minutes."
               sop_url: "https://gitlab.cee.redhat.com/stackrox/acs-managed-service-runbooks/blob/master/sops/dp-003-rhacs-instance-unavailable.md"

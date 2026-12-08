@@ -6,9 +6,9 @@ evaluation_interval: 1m
 tests:
   - interval: 1m
     input_series:
-      - series: up{namespace="rhacs-1234", pod="scanner-1234-5678", instance="1.2.3.4:9090"}
+      - series: up{namespace="rhacs-1234", pod="scanner-v4-matcher-1234-5678", instance="1.2.3.4:9090"}
         values: "0+0x20 1+0x20"
-      - series: kube_pod_container_status_ready{namespace="rhacs-1234", pod="scanner-1234-5678", container="scanner"}
+      - series: kube_pod_container_status_ready{namespace="rhacs-1234", pod="scanner-v4-matcher-1234-5678", container="matcher"}
         values: "1+0x40"
     alert_rule_test:
       - eval_time: 10m
@@ -21,9 +21,9 @@ tests:
               alertname: RHACSScannerScrapeFailed
               instance: 1.2.3.4:9090
               namespace: rhacs-1234
-              pod: scanner-1234-5678
+              pod: scanner-v4-matcher-1234-5678
               severity: critical
             exp_annotations:
-              summary: "Prometheus unable to scrape metrics from target `scanner-1234-5678` in namespace `rhacs-1234`."
-              description: "During the last 10 minutes, only `20%` of scrapes of target `scanner-1234-5678` in namespace `rhacs-1234` were successful. This alert is raised when less than 50% of scrapes are successful."
+              summary: "Prometheus unable to scrape metrics from target `scanner-v4-matcher-1234-5678` in namespace `rhacs-1234`."
+              description: "During the last 10 minutes, only `20%` of scrapes of target `scanner-v4-matcher-1234-5678` in namespace `rhacs-1234` were successful. This alert is raised when less than 50% of scrapes are successful."
               sop_url: "https://gitlab.cee.redhat.com/stackrox/acs-managed-service-runbooks/blob/master/sops/dp-003-rhacs-instance-unavailable.md"
